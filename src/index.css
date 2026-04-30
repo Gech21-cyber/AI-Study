@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@layer base {
+  /* This ensures that when 'dark' is on <html>, the variables switch */
+  :root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+  }
+
+  .dark {
+    --background: #0f172a;
+    --foreground: #ffffff;
+  }
+}
+
+/* This is the critical line for v4 to recognize 'dark:' utility classes */
+@custom-variant dark (&:where(.dark, .dark *));
